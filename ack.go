@@ -13,7 +13,7 @@ func (b *Broker) Ack(workerID, id string) error {
 	}
 	t, ok := b.tasks[id]
 	if !ok {
-		return fmt.Errorf("missing id %q", id)
+		return fmt.Errorf("%w: missing id %q", ErrNotFound, id)
 	}
 	if t.LeasedBy != workerID {
 		return ErrLeaseLost

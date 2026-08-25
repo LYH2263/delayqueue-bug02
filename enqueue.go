@@ -21,7 +21,7 @@ func (b *Broker) Enqueue(ctx context.Context, id, queue string, payload []byte) 
 		return ErrClosed
 	}
 	if _, ok := b.tasks[id]; ok {
-		return fmt.Errorf("duplicate id %q", id)
+		return fmt.Errorf("%w: duplicate id %q", ErrInvalid, id)
 	}
 	t := &Task{
 		ID:      id,
